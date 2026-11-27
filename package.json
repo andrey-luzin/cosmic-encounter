@@ -6,10 +6,11 @@
     "node": "^24.22.3"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint --fix && bash -c tsc -p tsconfig.json --noemit",
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "start": "vite preview",
+    "lint": "eslint src --ext .ts,.tsx --fix && npm run typecheck",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
     "stylelint": "stylelint \"**/*.scss\" --fix"
   },
   "dependencies": {
@@ -19,12 +20,10 @@
     "@types/react-dom": "18.2.4",
     "chroma-js": "^2.4.2",
     "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.5",
     "firebase": "^10.12.3",
     "howler": "^2.2.4",
     "lodash": "^4.17.21",
     "nanoid": "^5.0.2",
-    "next": "14.2.35",
     "react": "18.2.0",
     "react-dnd": "^16.0.1",
     "react-dnd-html5-backend": "^16.0.1",
@@ -37,7 +36,6 @@
     "@types/node": "^24.13.3"
   },
   "devDependencies": {
-    "@svgr/webpack": "^8.1.0",
     "@types/chroma-js": "^2.4.3",
     "@types/howler": "^2.2.11",
     "@types/lodash": "^4.17.4",
@@ -49,6 +47,8 @@
     "lint-staged": "^13.2.2",
     "stylelint": "^16.8.1",
     "stylelint-config-recommended": "^14.0.0",
-    "stylelint-config-standard-scss": "^13.1.0"
+    "stylelint-config-standard-scss": "^13.1.0",
+    "eslint-plugin-react-hooks": "5.0.0-canary-7118f5dd7-20230705",
+    "vite": "8.3.8"
   }
 }

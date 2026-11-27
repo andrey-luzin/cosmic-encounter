@@ -1,7 +1,6 @@
-@import 'https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;900&family=Unbounded:wght@300;400;500;600;700;900&display=swap';
+@use 'variables';
 
-@import 'variables';
-@import 'mixins';
+@import 'https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;900&family=Unbounded:wght@300;400;500;600;700;900&display=swap';
 
 * {
   box-sizing: border-box;

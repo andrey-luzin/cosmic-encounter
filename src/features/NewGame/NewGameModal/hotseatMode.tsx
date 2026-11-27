@@ -10,7 +10,7 @@ import { Input } from '@/components/FormComponents/Input';
 import { playersOptions } from './const';
 import { MIN_PLAYERS_COUNT, MAX_PLAYERS_COUNT } from '@/const';
 
-import TrashIcon from '../../../../public/icons/trash.svg';
+import { TrashIcon } from '@/components/Icons/TrashIcon';
 import { useStore } from '@/store';
 import { ActionTypes } from '@/store/types';
 import { PlayerType } from '@/types/PlayerTypes';

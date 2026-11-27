@@ -1,4 +1,4 @@
-@import '@/styles/mixins';
+@use '@/styles/mixins';
 
 .selection-race-modal {
   $root: &;
@@ -48,7 +48,7 @@
     display: block;
     outline: 4px solid var(--color-bg-secondary);
     outline-offset: 0;
-    @include transition;
+    @include mixins.transition;
 
     &:hover {
       outline-offset: -2px;

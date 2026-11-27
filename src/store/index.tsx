@@ -1,4 +1,3 @@
-"use client";
 import React, { createContext, useContext, useReducer, ReactNode, Dispatch, useEffect, useRef } from 'react';
 import { AppState, Action, ActionTypes } from './types';
 import { reducer } from './reducer';

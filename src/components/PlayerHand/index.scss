@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .player-hand {
   $root: &;
@@ -14,7 +14,7 @@
   max-width: 100%;
   transform: translateX(var(--log-offset));
   width: calc(100% - var(--log-offset));
-  @include transition;
+  @include mixins.transition;
 
   &__hide-button {
     @extend %clear-button;
@@ -23,7 +23,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    @include transition(scale);
+    @include mixins.transition(scale);
 
     color: var(--color-bg-secondary);
     flex-shrink: 0;
@@ -37,10 +37,9 @@
   &__cards-list {
     display: flex;
     gap: 5px;
-    @include transition(translate);
+    @include mixins.transition(translate);
 
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: auto hidden;
 
     &--is-not-full-view {
       translate: 0 85%;
@@ -63,7 +62,7 @@
     }
 
     &:before {
-      @include transition(all, linear, 0.25s);
+      @include mixins.transition(all, linear, 0.25s);
 
       background-color: rgba(0,0,0, .35);
       right: 0;
@@ -90,7 +89,7 @@
     width: 90%;
     opacity: 0;
     z-index: 3;
-    @include transition(all, ease-in, 0.25s);
+    @include mixins.transition(all, ease-in, 0.25s);
 
     translate: 0 calc(-100%);
   }

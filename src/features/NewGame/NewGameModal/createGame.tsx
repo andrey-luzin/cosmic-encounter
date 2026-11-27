@@ -19,8 +19,8 @@ import { DBCollectionsEnum } from '@/types/DatabaseTypes';
 import { WaitingPlayersList } from '../WaitingPlayersList';
 import { GameStateType } from '@/types/GameStateTypes';
 
-import ClipboardIcon from '@/public/icons/clipboard.svg';
-import ClipboardCheckIcon from '@/public/icons/clipboard-check.svg';
+import { ClipboardIcon } from '@/components/Icons/ClipboardIcon';
+import { ClipboardCheckIcon } from '@/components/Icons/ClipboardCheckIcon';
 
 import './index.scss';
 import { racesCards } from '@/data/races-cards';

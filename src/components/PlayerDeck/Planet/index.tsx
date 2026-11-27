@@ -1,4 +1,3 @@
-"use client"; 
 import React, { FC, useEffect, useState } from 'react';
 import cx from 'classnames';
 import { nanoid } from 'nanoid';
@@ -18,8 +17,8 @@ type PlanetProps = {
 };
 
 const initSpaceshipsCount = 4;
-const minAnimDuration = 5;
-const maxAnimDuration = 12;
+const minAnimDuration = 7;
+const maxAnimDuration = 20;
 
 export const Planet: FC<PlanetProps & { index: number}> = ({ color, index }) => {
   const { state } = useStore();

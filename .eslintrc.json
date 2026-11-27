@@ -1,9 +1,10 @@
 {
   "parser": "@typescript-eslint/parser",
-  "plugins": ["@typescript-eslint"],
+  "env": { "browser": true, "es2022": true },
+  "plugins": ["@typescript-eslint", "react-hooks"],
   "extends": [
     "eslint:recommended",
-    "next",
+    "plugin:react-hooks/recommended",
     "plugin:@typescript-eslint/eslint-recommended",
     "plugin:@typescript-eslint/recommended"
   ],
@@ -15,7 +16,6 @@
     "no-extra-semi": "off",
     "no-unused-vars": "off",
     "max-len": ["warn", { "code": 120, "ignoreStrings": true }],
-     "@next/next/no-img-element": "off",
     "@typescript-eslint/no-extra-semi": "off",
     "@typescript-eslint/no-unused-vars": [
       "warn",

@@ -1,6 +1,4 @@
-"use client";
 import React, { FC, PropsWithChildren, useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { collection, getDocs } from "firebase/firestore";
@@ -43,12 +41,13 @@ export const Layout: FC<PropsWithChildren<LayoutProps>> = ({ children }) => {
   return(
     <main className="layout" ref={layoutRef}>
       <div className="layout__bcg">
-        <Image
-          fill
+        <img
           alt=''
           src="/images/starry_sky.jpg"
           style={{
             objectFit: 'cover',
+            width: '100%',
+            height: '100%',
           }}
         />
       </div>

@@ -4,7 +4,7 @@ import cx from 'classnames';
 import { Transition } from 'react-transition-group';
 import { useStore } from '@/store';
 
-import CloseIcon from '../../../public/icons/x-marks.svg';
+import { CloseIcon } from '@/components/Icons/CloseIcon';
 
 import './index.scss';
 

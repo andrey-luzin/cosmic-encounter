@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .card-modal {
   --card-modal-offset: 1.2rem;
@@ -8,7 +8,7 @@
   height: calc(100vh - var(--card-modal-offset) * 2);
   top: var(--card-modal-offset);
   bottom: var(--card-modal-offset);
-  @include transition(opacity);
+  @include mixins.transition(opacity);
 
   z-index: var(--z-100);
   opacity: 0;
@@ -36,6 +36,6 @@
     max-height: 100%;
     inset: 0;
     margin: auto;
-    @include dropShadow(1rem, rgba(0,0,0,1))
+    @include mixins.dropShadow(1rem, rgba(0,0,0,1))
   }
 }

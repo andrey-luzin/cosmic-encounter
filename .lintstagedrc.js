@@ -1,4 +1,4 @@
 module.exports = {
-  'src/**/*.{ts,tsx}': 'npm run lint',
-  '{src,public}/**/*.scss': 'npm run stylelint',
-}
+  'src/**/*.{ts,tsx}': ['eslint --fix', () => 'npm run typecheck'],
+  '{src,public}/**/*.scss': 'stylelint --fix',
+};

@@ -2,7 +2,7 @@ import React, { FC, RefObject, useCallback, useEffect, useMemo, useRef, useState
 import { Transition } from 'react-transition-group';
 import { useClickAway } from 'react-use';
 import {useFullscreen, useToggle} from 'react-use';
-import CloseIcon from '../../../public/icons/x-marks.svg';
+import { CloseIcon } from '@/components/Icons/CloseIcon';
 import { useStore } from "@/store";
 import { Checkbox } from '../FormComponents/Checkbox';
 

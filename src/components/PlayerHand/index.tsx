@@ -1,11 +1,10 @@
-"use client";
 import React, { FC, useCallback, useEffect, useState } from 'react';
 import { useI18n } from '@/i18n';
 import cx from 'classnames';
 
 import { CardModal } from '../CardModal';
 
-import ArrowIcon from '../../../public/icons/arrow-down.svg';
+import { ArrowIcon } from '@/components/Icons/ArrowIcon';
 
 import { COSMIC_CARDS_PATH } from '@/const';
 

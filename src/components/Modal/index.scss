@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .modal {
   $root: &;
@@ -14,7 +14,7 @@
   height: 100%;
   width: 100%;
   z-index: 100;
-  @include transition(opacity);
+  @include mixins.transition(opacity);
 
   opacity: 0;
   color: var(--color-deck-text);
@@ -42,7 +42,7 @@
     max-width: min(665px, 93vw);
     margin: 1rem auto;
     background-color: var(--color-bg-main);
-    @include gradientBorder;
+    @include mixins.gradientBorder;
   }
 
   &__body-inner {
@@ -50,8 +50,7 @@
     padding: 2rem;
     max-height: 90vh;
     max-height: 90dvh;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden auto;
 
     &--without-padding {
       padding: 0;
@@ -65,7 +64,7 @@
     color: var(--color-deck-text);
     scale: 2;
     @extend %clear-button;
-    @include transition(scale);
+    @include mixins.transition(scale);
 
     &:hover, &:focus {
       scale: 2.2;

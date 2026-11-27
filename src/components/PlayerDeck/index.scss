@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .player-deck {
   $root: &;
@@ -11,7 +11,7 @@
   justify-content: center;
   border-radius: 100%;
   z-index: 1;
-  @include transition;
+  @include mixins.transition;
 
   user-select: none;
   margin: auto;
@@ -32,9 +32,9 @@
     border-width: 3px;
     border-style: solid;
     transform-origin: 50% 50%;
-    @include circularPosition(200px, 90deg);
-    @include rotateToCenter;
-    @include transition;
+    @include mixins.circularPosition(200px, 90deg);
+    @include mixins.rotateToCenter;
+    @include mixins.transition;
 
     position: relative;
     cursor: pointer;
@@ -45,7 +45,7 @@
   }
 
   &__icon-image {
-    @include rotateToCenter(-1);
+    @include mixins.rotateToCenter(-1);
 
     max-width: 100%;
     max-height: 100%;

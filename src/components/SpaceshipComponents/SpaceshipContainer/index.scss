@@ -1,7 +1,7 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .spaceship-container {
-  @include rotateToCenter;
+  @include mixins.rotateToCenter;
 
   display: flex;
   flex-wrap: wrap;

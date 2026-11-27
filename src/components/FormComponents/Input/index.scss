@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .input {
   position: relative;
@@ -18,7 +18,7 @@
     background-color: transparent;
     position: relative;
     z-index: var(--z-20);
-    @include gradientBorder('all', 2px);
+    @include mixins.gradientBorder('all', 2px);
 
     color: var(--color-deck-text);
     font-size: 1rem;

@@ -8,8 +8,8 @@ import { CSSTopPanelHeight } from '@/const/css-consts';
 import { useStore } from '@/store';
 import { ActionTypes } from '@/store/types';
 
-import CogIcon from '../../../public/icons/cog.svg';
-import QueueListIcon from '../../../public/icons/queue-list.svg';
+import { CogIcon } from '@/components/Icons/CogIcon';
+import { QueueListIcon } from '@/components/Icons/QueueListIcon';
 
 import './index.scss';
 import { steps } from './const';

@@ -1,4 +1,3 @@
-"use client";
 import React, { FC } from 'react';
 import cx from 'classnames';
 import { PlayerColor, PlayerType } from '@/types/PlayerTypes';

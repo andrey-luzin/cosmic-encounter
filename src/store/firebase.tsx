@@ -1,4 +1,3 @@
-'use client';
 import React, { PropsWithChildren, useEffect, useState } from "react";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { app, db } from "@/firebase.config";

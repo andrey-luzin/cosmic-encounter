@@ -1,4 +1,3 @@
-"use client";
 import React, { FC, useCallback, useEffect, useState } from 'react';
 import cx from 'classnames';
 import { useDrop } from 'react-dnd';

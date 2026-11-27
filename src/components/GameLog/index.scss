@@ -1,9 +1,9 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .game-log {
   background-color: var(--color-bg-main);
   color: var(--color-deck-text);
-  @include gradientBorder('right');
+  @include mixins.gradientBorder('right');
 
   width: var(--log-width);
   top: var(--top-panel-height, 0);
@@ -14,7 +14,7 @@
   z-index: 1;
   visibility: hidden;
   transform: translateX(-100%);
-  @include transition;
+  @include mixins.transition;
 
   display: flex;
   flex-direction: column;

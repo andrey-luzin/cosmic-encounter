@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .select {
   position: relative;
@@ -8,17 +8,17 @@
   }
 
   & [class*='control'] {
-    @include controlBorderGradient;
+    @include mixins.controlBorderGradient;
   }
 
   & [class*='MenuList'] {
     border: 1px solid transparent;
     border-image-slice: 1;
     border-width: 2px;
-    border-image-source: gradient();
+    border-image-source: mixins.gradient();
   }
 
   & [class*='indicatorSeparator'] {
-    background-image: gradient(85deg);
+    background-image: mixins.gradient(85deg);
   }
 }

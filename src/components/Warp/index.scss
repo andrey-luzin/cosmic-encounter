@@ -1,20 +1,20 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .warp {
   grid-column: 2;
   grid-row: 2;
   position: relative;
-  @include transition(filter);
+  @include mixins.transition(filter);
 
   user-select: none;
   z-index: 0;
 
   &--can-drop {
-    @include dropShadow;
+    @include mixins.dropShadow;
   }
 
   &--is-over {
-    @include dropShadow(1.15rem);
+    @include mixins.dropShadow(1.15rem);
   }
 
   &__image {

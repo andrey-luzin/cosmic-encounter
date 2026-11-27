@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .round-progress {
   display: flex;
@@ -46,7 +46,7 @@
     @extend %clear-button;
 
     padding: 0.1rem .75rem;
-    @include transition(transform);
+    @include mixins.transition(transform);
 
     display: flex;
     align-items: center;
@@ -61,7 +61,7 @@
     color: var(--color-deck-text);
     width: 2.5rem;
     height: 2.5rem;
-    @include transition(color);
+    @include mixins.transition(color);
 
     &--animation {
       animation: --round 15s linear infinite;
@@ -76,7 +76,7 @@
     display: flex;
     border-right: 2px solid transparent;
     border-image-slice: 1;
-    border-image-source: gradient();
+    border-image-source: mixins.gradient();
   }
 }
 

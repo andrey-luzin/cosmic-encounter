@@ -1,12 +1,12 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .planet {
   $root: &;
 
   border-radius: 100%;
   transform-origin: 50% 50%;
-  @include circularPosition(var(--circle-radius), var(--angle));
-  @include rotateToCenter;
+  @include mixins.circularPosition(var(--circle-radius), var(--angle));
+  @include mixins.rotateToCenter;
 
   z-index: 1;
 
@@ -27,14 +27,14 @@
     border-radius: 100%;
     position: relative;
     z-index: 2;
-    @include transition(box-shadow);
+    @include mixins.transition(box-shadow);
 
     &--can-drop {
-      @include boxShadow(1rem, rgba(255, 255, 255, 0.5));
+      @include mixins.boxShadow(1rem, rgba(255, 255, 255, 0.5));
     }
   
     &--is-over {
-      @include boxShadow(1.25rem, rgba(255, 255, 255, 0.85));
+      @include mixins.boxShadow(1.25rem, rgba(255, 255, 255, 0.85));
     }
   }
 

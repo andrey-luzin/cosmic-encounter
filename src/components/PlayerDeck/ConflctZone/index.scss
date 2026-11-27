@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .conflct-zone {
   position: absolute;
@@ -20,7 +20,7 @@
     height: var(--circle-radius);
     width: var(--circle-radius);
     translate: 0% calc(#{$zone-size/2} + var(--circle-radius));
-    @include transition;
+    @include mixins.transition;
 
     &--defend {
       --zone-color-rgb: 0, 128, 0;
@@ -35,11 +35,11 @@
     }
 
     &--can-drop {
-      @include boxShadow(.5rem, rgba(255, 255, 255, 0.5));
+      @include mixins.boxShadow(.5rem, rgba(255, 255, 255, 0.5));
     }
   
     &--is-over {
-      @include boxShadow(1rem, rgba(255, 255, 255, 0.85));
+      @include mixins.boxShadow(1rem, rgba(255, 255, 255, 0.85));
     }
   }
 

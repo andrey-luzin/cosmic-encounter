@@ -1,7 +1,5 @@
-"use client";
 import React, { FC, useState } from 'react';
 import cx from 'classnames';
-import Image from 'next/image';
 import { SpaceshipContainer } from '@/components/SpaceshipComponents/SpaceshipContainer';
 import { DropStateType } from '@/types/DnDTypes';
 
@@ -37,16 +35,15 @@ export const Warp: FC<WarpProps> = () => {
       )}
       ref={drop}
     >
-      <Image
-        fill
+      <img
         alt=''
-        sizes='100%'
         src="/images/warp.webp"
         style={{
           objectFit: 'cover',
+          width: '100%',
+          height: '100%',
         }}
         className="warp__image"
-        priority
       />
       <div className="warp__ship-container">
         <SpaceshipContainer objectId={'warp'} onLoad={onLoadHandler} isInWarp />

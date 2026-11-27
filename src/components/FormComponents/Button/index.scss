@@ -1,4 +1,4 @@
-@import '@/styles/mixins.scss';
+@use '@/styles/mixins';
 
 .button {
   $root: &;
@@ -15,7 +15,7 @@
   z-index: 3;
   font-weight: 600;
 
-  @include controlBorderGradient;
+  @include mixins.controlBorderGradient;
 
   &__children {
     position: relative;
@@ -72,7 +72,7 @@
     }
 
     &-warning {
-      @include controlBorderGradient(var(--color-active), var(--color-active-secondary));
+      @include mixins.controlBorderGradient(var(--color-active), var(--color-active-secondary));
     }
   }
 }

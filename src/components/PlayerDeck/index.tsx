@@ -1,4 +1,3 @@
-"use client"; 
 import React, { FC, useCallback, useEffect, useRef, useState } from 'react';
 import cx from 'classnames';
 
