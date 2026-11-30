@@ -63,8 +63,10 @@
 
     // be random
     transform: rotate(24.3deg);
-    animation: planetRotate calc(50 * .1s) linear infinite;
-    animation-play-state: paused;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: planetRotate calc(50 * .1s) linear infinite;
+      animation-play-state: paused;
+    }
   }
 }
 

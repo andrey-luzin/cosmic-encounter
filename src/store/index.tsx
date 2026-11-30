@@ -38,6 +38,10 @@ export const StoreProvider: React.FC<StoreProviderProps> = ({ children }) => {
 
   const didInitLang = useRef(false);
   useEffect(() => {
+    document.documentElement.lang = state.settings.language;
+  }, [state.settings.language]);
+
+  useEffect(() => {
     if (didInitLang.current) return;
     didInitLang.current = true;
     if (typeof navigator !== 'undefined') {

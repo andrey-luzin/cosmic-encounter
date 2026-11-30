@@ -10,5 +10,7 @@
 
 .loader {
   font-size: 3rem;
-  animation: scaling 4s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: scaling 4s ease-in-out infinite;
+  }
 }

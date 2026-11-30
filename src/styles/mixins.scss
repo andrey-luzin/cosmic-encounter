@@ -4,7 +4,13 @@
   $duration: 0.15s,
   $delay: 0s
 ) {
-  transition: $property $duration $timing-function $delay;
+  @if $property == all or $property == transform or $property == translate or $property == scale {
+    @media (prefers-reduced-motion: no-preference) {
+      transition: $property $duration $timing-function $delay;
+    }
+  } @else {
+    transition: $property $duration $timing-function $delay;
+  }
 }
 
 @mixin media($breakpoint, $direction: 'below') {
@@ -13,7 +19,7 @@
       @content;
     }
   } @else if $direction == 'above' {
-    @media screen and (min-width: calc($breakpoint)) {
+    @media screen and (width >= calc($breakpoint)) {
       @content;
     }
   }

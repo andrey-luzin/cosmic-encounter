@@ -64,7 +64,9 @@
     @include mixins.transition(color);
 
     &--animation {
-      animation: --round 15s linear infinite;
+      @media (prefers-reduced-motion: no-preference) {
+        animation: --round 15s linear infinite;
+      }
     }
 
     &--is-active {
