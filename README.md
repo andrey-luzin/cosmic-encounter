@@ -1,6 +1,9 @@
 Experiment and implementation of the board game Cosmic Encounter.
 Built with React and Vite.
 
+See [Architecture](ARCHITECTURE.md) for the application design and
+[Документация](docs/) for Russian-language project documentation.
+
 ## Local development
 
 Use Node.js 24 LTS, version 24.22.3 or later within the 24.x release line.

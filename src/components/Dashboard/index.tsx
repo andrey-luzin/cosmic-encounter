@@ -132,7 +132,7 @@ export const Dashboard: FC<DashboardProps> = () => {
                 'dashboard__deck',
                 `dashboard__deck--total-count-${players?.length}`
               )}
-              style={{ scale }}
+              style={{ scale: String(scale) }}
             >
               {
                 players?.length &&
