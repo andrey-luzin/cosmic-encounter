@@ -19,6 +19,7 @@ import { ISelectOption, Select } from '@/components/FormComponents/Select';
 type SettingsMenuProps = {
   isVisible: boolean,
   onClose: () => void,
+  returnFocusRef?: RefObject<HTMLElement>,
 };
 
 const duration = 240;
@@ -33,7 +34,7 @@ const transitionStyles = {
   unmounted: activeStyle,
 };
 
-export const SettingsMenu: FC<SettingsMenuProps> = ({ isVisible, onClose }) => {
+export const SettingsMenu: FC<SettingsMenuProps> = ({ isVisible, onClose, returnFocusRef }) => {
   const { state, dispatch } = useStore();
   const { deleteGame } = useGameState();
   const { t } = useI18n();
@@ -199,6 +200,7 @@ export const SettingsMenu: FC<SettingsMenuProps> = ({ isVisible, onClose }) => {
       <NewGameModal 
         isVisible={newGameModalIsVisible}
         onClose={() => setNewGameModalIsVisible(false)}
+        returnFocusRef={returnFocusRef}
       />
       <Modal
         isVisible={showAlert}

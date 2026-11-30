@@ -19,6 +19,7 @@ type RoundProgressProps = unknown;
 export const RoundProgress: FC<RoundProgressProps> = () => {
   const { t } = useI18n();
   const divRef = useRef<HTMLDivElement>(null);
+  const settingsButtonRef = useRef<HTMLButtonElement>(null);
   const [settingsIsVisible, setSettingsIsVisible] = useState<boolean>(true);
   const { state, dispatch } = useStore();
   const { players, activePlayer } = state.gameState;
@@ -86,6 +87,7 @@ export const RoundProgress: FC<RoundProgressProps> = () => {
       </div>
       <button
         className="round-progress__tool-btn"
+        ref={settingsButtonRef}
         onClick={() => handleSettingsClick(true)}
         title={t('settings.title')}
       >
@@ -94,6 +96,7 @@ export const RoundProgress: FC<RoundProgressProps> = () => {
       <SettingsMenu
         isVisible={settingsIsVisible}
         onClose={() => handleSettingsClick(false)}
+        returnFocusRef={settingsButtonRef}
       />
     </div>
   );

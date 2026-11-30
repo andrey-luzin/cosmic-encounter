@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useRef, useState } from 'react';
+import React, { FC, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import cx from 'classnames';
 import { Transition } from 'react-transition-group';
@@ -6,6 +6,7 @@ import { useClickAway } from 'react-use';
 
 import './index.scss';
 import { useStore } from '@/store';
+import { ModalContext } from '@/components/Modal';
 
 type CardModalProps = {
   src: string,
@@ -26,6 +27,7 @@ const transitionStyles = {
 
 export const CardModal: FC<CardModalProps> = ({ src, isVisible, clientX, isLess }) => {
   const { state } = useStore();
+  const parentDialog = useContext(ModalContext);
   const nodeRef = useRef(null);
   const [modalPosition, setModalPosition] = useState<'left' | 'right'>('right');
   const [modalIsVisible, setModalIsVisible] = useState<boolean>(isVisible);
@@ -83,7 +85,7 @@ export const CardModal: FC<CardModalProps> = ({ src, isVisible, clientX, isLess 
           </div>
         )}
       </Transition>,
-      state.layoutRef?.current || document?.body
+      parentDialog?.current || state.layoutRef?.current || document.body
     )
   );
 };

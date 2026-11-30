@@ -11,6 +11,7 @@ import { ConflictZone } from './ConflctZone';
 import { RACES_PATH, RACES_PREVIEW_PATH } from '@/const';
 import './index.scss';
 import { Modal } from '../Modal';
+import { useI18n } from '@/i18n';
 
 type PlayerDeckProps = {
   index: number,
@@ -26,6 +27,7 @@ export const PlayerDeck: FC<PlayerDeckProps> = ({
   race,
   checkFullCardModalIsOpen,
 }) => {
+  const { t } = useI18n();
   const deckRef = useRef<HTMLDivElement | null>(null);
   const [iconImage, setIconImage] = useState<string>();
   const [hoveredSrc, setHoveredSrc] = useState<string>('');
@@ -105,6 +107,7 @@ export const PlayerDeck: FC<PlayerDeckProps> = ({
       <Modal
         isVisible={fullCardModalIsVisible}
         onClose={() => handleFullCardClick(false)}
+        label={t('modal.cardDetails')}
         withoutPadding
       >
         <img src={hoveredSrc} alt="" className='player-deck__full-image' />

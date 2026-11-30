@@ -1,31 +1,26 @@
 @use '@/styles/mixins';
 
 .modal {
-  $root: &;
-  $modal-width: 600px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  z-index: 100;
-  @include mixins.transition(opacity);
-
-  opacity: 0;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  max-width: min(665px, 93vw);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: visible;
+  border: 0;
+  background: transparent;
   color: var(--color-deck-text);
 
-  &__overlay {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 100%;
+  &::backdrop {
     background-color: rgba(0, 0, 0, .75);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[open] {
+      animation: modal-appear 300ms ease;
+    }
   }
 
   &__title {
@@ -39,8 +34,6 @@
 
   &__body {
     position: relative;
-    max-width: min(665px, 93vw);
-    margin: 1rem auto;
     background-color: var(--color-bg-main);
     @include mixins.gradientBorder;
   }
@@ -69,5 +62,10 @@
     &:hover, &:focus {
       scale: 2.2;
     }
+  }
 }
+
+@keyframes modal-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

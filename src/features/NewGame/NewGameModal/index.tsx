@@ -18,11 +18,12 @@ import { Loader } from '@/components/Loader';
 import './index.scss';
 import { JoinToActiveGame } from './joinToActiveGame';
 
-type NewGameModalProps = Pick<ModalProps, 'isVisible' | 'onClose'>;
+type NewGameModalProps = Pick<ModalProps, 'isVisible' | 'onClose' | 'returnFocusRef'>;
 
 export const NewGameModal: FC<NewGameModalProps> = ({
   isVisible,
   onClose,
+  returnFocusRef,
 }) => {
   const { t } = useI18n();
   const [raceSelectionModalIsVisible, setRaceSelectionModalIsVisible] = useState<boolean>(false);
@@ -91,6 +92,7 @@ export const NewGameModal: FC<NewGameModalProps> = ({
       <Modal
         isVisible={newGameModalIsVisible}
         onClose={handleCloseMainModal}
+        returnFocusRef={returnFocusRef}
         title={t('newGame.title')}
         canClose={!gameId}
       >

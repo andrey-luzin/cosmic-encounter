@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 import cx from 'classnames';
 import { Property } from 'csstype';
 import ReactSelect, { Props } from 'react-select';
@@ -21,6 +21,22 @@ type SelectProps = {
 };
 
 export const Select: FC<SelectProps> = ({ label, options, onChange, className, value }) => {
+  const [menuIsOpen, setMenuIsOpen] = useState(false);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape' && !menuIsOpen) {
+      const dialog = event.currentTarget.closest('dialog');
+      if (dialog) {
+        event.preventDefault();
+        event.stopPropagation();
+        dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+      }
+    }
+  };
+
+  const handleMenuOpen = () => setMenuIsOpen(true);
+  const handleMenuClose = () => setMenuIsOpen(false);
+
   return(
     <div className={cx("select", className)}>
       {
@@ -34,6 +50,9 @@ export const Select: FC<SelectProps> = ({ label, options, onChange, className, v
         defaultValue={!value ? options[0] : undefined}
         styles={styles}
         isSearchable={false}
+        onKeyDown={handleKeyDown}
+        onMenuOpen={handleMenuOpen}
+        onMenuClose={handleMenuClose}
       />
     </div>
   );

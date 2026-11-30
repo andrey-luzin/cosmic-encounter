@@ -1,9 +1,8 @@
-import React, { FC, PropsWithChildren, useCallback, useEffect } from 'react';
+import React, { createContext, FC, PropsWithChildren, RefObject, useId, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import cx from 'classnames';
-import { Transition } from 'react-transition-group';
 import { useStore } from '@/store';
-
+import { useI18n } from '@/i18n';
 import { CloseIcon } from '@/components/Icons/CloseIcon';
 
 import './index.scss';
@@ -11,26 +10,21 @@ import './index.scss';
 export type ModalProps = {
   isVisible: boolean;
   title?: string | JSX.Element;
-  onClose: () => void,
-  className?: string,
-  withoutPadding?: boolean,
-  canClose?: boolean,
-  // modifier?: 'large',
+  label?: string;
+  returnFocusRef?: RefObject<HTMLElement>;
+  onClose: () => void;
+  className?: string;
+  withoutPadding?: boolean;
+  canClose?: boolean;
 };
 
-const duration = 300;
-
-const transitionStyles = {
-  entering: { opacity: 1 },
-  entered:  { opacity: 1 },
-  exiting:  { opacity: 0 },
-  exited:  { opacity: 0 },
-  unmounted:  { opacity: 0 },
-};
+export const ModalContext = createContext<RefObject<HTMLDialogElement> | null>(null);
 
 export const Modal: FC<PropsWithChildren<ModalProps>> = ({
   isVisible,
   title,
+  label,
+  returnFocusRef,
   onClose,
   className,
   withoutPadding,
@@ -38,59 +32,80 @@ export const Modal: FC<PropsWithChildren<ModalProps>> = ({
   children,
 }) => {
   const { state } = useStore();
- 
-  useEffect(() => {
-    if (canClose) {
-      const handleKeyUp = (e: KeyboardEvent) => {
-        if (e.key === 'Escape' && isVisible) {
-          onClose();
-        }
-      };
-      document.addEventListener('keydown', handleKeyUp);
-      return () => {
-        document.removeEventListener('keydown', handleKeyUp);
-      };
-    }
-  }, [onClose, isVisible, canClose]);
+  const { t } = useI18n();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const controlledClosures = useRef(0);
+  const titleId = useId();
+  const portalTarget = typeof document === 'undefined' ? null : state.layoutRef?.current || document.body;
 
-  const handleOnClick = useCallback(() => {
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+
+    if (isVisible && !dialog.open) {
+      dialog.showModal();
+    } else if (!isVisible && dialog.open) {
+      controlledClosures.current += 1;
+      dialog.close();
+      returnFocusRef?.current?.focus();
+    }
+  }, [isVisible, portalTarget, returnFocusRef]);
+
+  const handleCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+    event.preventDefault();
     if (canClose) {
       onClose();
     }
-  }, [onClose, canClose]);
+  };
 
-  if (typeof window === 'undefined' && !isVisible) {
+  const handleClose = () => {
+    if (controlledClosures.current > 0) {
+      controlledClosures.current -= 1;
+    } else if (isVisible) {
+      onClose();
+    }
+  };
+
+  const handleBackdropClick = (event: React.MouseEvent<HTMLDialogElement>) => {
+    const dialog = event.currentTarget;
+    if (!canClose || 'closedBy' in HTMLDialogElement.prototype || event.target !== dialog) {
+      return;
+    }
+
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) {
+      onClose();
+    }
+  };
+
+  if (!portalTarget) {
     return null;
   }
 
-  return(
-    createPortal(
-      <Transition in={isVisible} timeout={duration} unmountOnExit>
-        {state => (
-          <div
-            style={{
-              ...transitionStyles[state]
-            }}
-            className={cx("modal", className)}
-          >
-            <div className="modal__overlay" onClick={handleOnClick}/>
-            <div className="modal__body">
-              {
-                canClose &&
-                <button className="modal__close" onClick={handleOnClick}><CloseIcon/></button>
-              }
-              <div className={cx(
-                "modal__body-inner",
-                { "modal__body-inner--without-padding": withoutPadding }
-              )}>
-                {title && <h2 className="modal__title">{title}</h2>}
-                {children}
-              </div>
-            </div>
+  return createPortal(
+    <dialog
+      ref={dialogRef}
+      className={cx('modal', className)}
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : label || t('modal.dialog')}
+      onCancel={handleCancel}
+      onClose={handleClose}
+      onClick={handleBackdropClick}
+      {...({ closedby: canClose ? 'any' : 'none' } as React.HTMLAttributes<HTMLDialogElement>)}
+    >
+      <ModalContext.Provider value={dialogRef}>
+        {isVisible && <div className="modal__body">
+          {canClose && <button type="button" className="modal__close" onClick={onClose} aria-label={t('common.close')}><CloseIcon /></button>}
+          <div className={cx('modal__body-inner', { 'modal__body-inner--without-padding': withoutPadding })}>
+            {title && <h2 id={titleId} className="modal__title">{title}</h2>}
+            {children}
           </div>
-        )}
-      </Transition>,
-      state.layoutRef?.current || document?.body
-    )
+        </div>}
+      </ModalContext.Provider>
+    </dialog>,
+    portalTarget,
   );
 };
